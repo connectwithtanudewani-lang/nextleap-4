@@ -1,3 +1,5 @@
+> **Milestone 5 — Review Pulse** lives in this repo too: Groww Play Store reviews → weekly product pulse + fee explainer → approval-gated MCP actions. Read **[MILESTONE5.md](MILESTONE5.md)** · app: `streamlit run pulse_app.py`
+
 # MF Facts — a facts-only FAQ assistant for PPFAS schemes
 
 **Product track:** Groww · **AMC:** PPFAS Mutual Fund (Parag Parikh) · **Milestone 1:** Mutual Fund FAQs (facts-only Q&A)
