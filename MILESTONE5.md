@@ -1,6 +1,6 @@
 # Review Pulse — Groww reviews → product pulse → fee explainer → MCP
 
-**Milestone 5** · Product track: **Groww** (same as Milestones 1–4) · **Live app:** see link in the main README
+**Milestone 5** · Product track: **Groww** (same as Milestones 1–4) · **Live app:** https://nextleap-5-groww-review-pulse.streamlit.app/
 
 Public Play Store reviews go in. Out come a ≤250-word weekly product pulse for the product team, a facts-only explainer for the fee users keep misreading, and — only after a human approves — an entry appended to the team notes doc and an email draft, both via MCP tool calls.
 
@@ -72,7 +72,7 @@ Optional: `GROQ_API_KEY` or `GEMINI_API_KEY` turns on LLM polish of the pulse. `
 
 | Brief asks for | Where |
 |---|---|
-| Working prototype | `pulse_app.py` (live link in main README) |
+| Working prototype | https://nextleap-5-groww-review-pulse.streamlit.app/ (`pulse_app.py`) |
 | Weekly product pulse | [`outputs/weekly_pulse.md`](outputs/weekly_pulse.md) |
 | Notes/Doc snippet with appended entry | [`outputs/notes/product_pulse_notes.md`](outputs/notes/product_pulse_notes.md) |
 | Email draft text | [`outputs/email_draft.txt`](outputs/email_draft.txt), [`outputs/drafts/2026-11-29-weekly-pulse.eml`](outputs/drafts/2026-11-29-weekly-pulse.eml) |

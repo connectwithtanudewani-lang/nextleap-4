@@ -133,9 +133,8 @@ def build_explainer(fee):
     links = [fees.SOURCES[k] for k in f["links"]]
     md = [f"### {f['title']}", ""]
     md += [f"- {b}" for b in f["bullets"]]
-    md += ["", "**Sources:** " + " · ".join(f"[{t}]({u})" for t, u in links),
-           f"*Last checked: {_fmt(date.fromisoformat(fees.LAST_CHECKED))}*",
-           "*Facts only — not investment advice.*"]
+    md += ["", "**Sources:** " + " · ".join(f"[{t}]({u})" for t, u in links), "",
+           f"*Last checked: {_fmt(date.fromisoformat(fees.LAST_CHECKED))} · Facts only — not investment advice.*"]
     return "\n".join(md), list(f["bullets"]), [u for _, u in links]
 
 

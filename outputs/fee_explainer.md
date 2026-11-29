@@ -8,5 +8,5 @@
 - Exact charges for a trade appear in Stock F&O Balance → All Transactions after the bill posts at end of day, and in the contract note emailed that evening (also under Reports).
 
 **Sources:** [Groww — Brokerage Charges & Pricing](https://groww.in/pricing) · [Groww Help — Where can I see the fees I've been charged?](https://groww.in/help/payments-&-withdrawals/payments-charges/where-can-i-see-the-fees-i-ve-been-charged--43)
-*Last checked: 29 Nov 2026*
-*Facts only — not investment advice.*
+
+*Last checked: 29 Nov 2026 · Facts only — not investment advice.*
