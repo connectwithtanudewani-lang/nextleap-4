@@ -1,0 +1,559 @@
+{
+  "name": "Groww Review Pulse — weekly pulse + fee explainer (approval-gated)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Groww Review Pulse (Milestone 5)\nPublic Play Store reviews → **weekly product pulse** + **fee explainer** → **human approval** → append to Google Doc + create Gmail draft.\n\n**Set up (5 min)**\n1. Open **Config** and paste your Google Doc URL and emails.\n2. Connect credentials on: **Groq Chat Model**, **Ask for approval**, **Create Gmail draft** (Gmail OAuth2), **Append to notes doc** (Google Docs OAuth2).\n3. Click **Test workflow**. Approve from the email you receive.\n\nNo Groq key? Disable **Polish pulse (LLM)**: the rules-based pulse is used.\n\nSame logic as the repo's Python app: github.com/connectwithtanudewani-lang/nextleap-4",
+        "height": 400,
+        "width": 520,
+        "color": "7"
+      },
+      "id": "fa702f70-93c3-5052-8241-853ecbc26ba1",
+      "name": "Note: overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Step 1 · Review intelligence\nCSV → last 12 weeks → **5 themes** (weighted keyword taxonomy) → ranked by 1–3★ volume → **top 3** → **3 verbatim quotes** → **fee confusion** (review names a fee AND says it was hidden/unclear). This run finds the **DP charge on selling shares**.",
+        "height": 220,
+        "width": 440
+      },
+      "id": "f1cff86c-dc59-50c5-a34b-b68c107d249e",
+      "name": "Note: step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Steps 2–3 · Pulse + explainer\nRules draft (≤250 words, always valid) → optional **LLM polish** → **guardrail** keeps the LLM version only if headings + quotes are intact, no new numbers, no links, ≤250 words.\nFee explainer = 6 checked facts from Groww's pricing + help pages, 2 links, *Last checked*. The LLM never writes a fee number.",
+        "height": 220,
+        "width": 600
+      },
+      "id": "753e9953-550c-518e-bdd1-cd14306002b5",
+      "name": "Note: steps 2-3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Approval gate (the MCP-style step)\n**Ask for approval** emails you both planned actions + a full preview and **pauses the workflow**. Nothing is written until you click **Approve & run**.\n✅ Approve → append entry to the Google Doc → create Gmail **draft** (never sent).\n❌ Reject → nothing is written.",
+        "height": 220,
+        "width": 720,
+        "color": "4"
+      },
+      "id": "f9f98ace-22ac-5174-8303-dc1cf199c884",
+      "name": "Note: approval",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        -120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "33816ac8-3d86-5fd7-9418-d97fef7fdb6e",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "63ea69cd-7c7c-519b-b628-97a3baf0065e",
+      "name": "Every Monday 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e44e777d-170c-5f47-8228-2c3fdc658017",
+              "name": "csvUrl",
+              "value": "https://raw.githubusercontent.com/connectwithtanudewani-lang/nextleap-4/main/data/reviews_groww_playstore.csv",
+              "type": "string"
+            },
+            {
+              "id": "b261f0c5-b198-5f39-89d6-c176b0164f7d",
+              "name": "weeks",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "a2a4f789-abba-5617-aff5-d36b0d26f5e4",
+              "name": "notesDocUrl",
+              "value": "https://docs.google.com/document/d/PASTE_YOUR_DOC_ID/edit",
+              "type": "string"
+            },
+            {
+              "id": "013b5222-0d9c-5676-b8b3-935220e70877",
+              "name": "emailTo",
+              "value": "product-team@example.com",
+              "type": "string"
+            },
+            {
+              "id": "59ef556d-c5e6-58c2-83d8-fada4f1cdaa1",
+              "name": "approverEmail",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "c0a61392-3ccf-55bc-b0ed-8252a3882998",
+              "name": "runDate",
+              "value": "={{ $now.toISODate() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "76f6811d-78bf-5123-a00a-d06970937760",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -320,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.csvUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "b9b11bde-b28b-527e-ab7c-37d94a209554",
+      "name": "Fetch reviews CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -100,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// STEP 1 — Review intelligence (n8n Code node, \"Run Once for All Items\").\n// Input: one item whose json.data is the raw reviews CSV text (from \"Fetch reviews CSV\").\n// Output: one item with themes, top 3, 3 verbatim quotes, fee signals and the top fee issue.\n// Same taxonomy, weights and rules as pulse/themes.py + pulse/fees.py in the repo.\nconst T = {\"THEMES\": {\"payments\": {\"label\": \"Payments, withdrawals & fund transfers\", \"patterns\": [[\"withdr[ae]w\\\\w*\", 3], [\"redeem\\\\w*|redemption\", 3], [\"refund\\\\w*\", 3], [\"\\\\bcredited\\\\b\", 2], [\"add(ed)? money|adding money|add funds\", 3], [\"transfer\\\\w*\", 2], [\"autopay|mandate|\\\\bsips?\\\\b (gets )?cancel\\\\w*\", 3], [\"\\\\bupi\\\\b\", 2], [\"us stocks?|usd|dollars?|conversion\", 2], [\"blocked (amount|funds)\", 3], [\"bank account|bank statement|partner bank\", 1], [\"wallet\", 1], [\"payment method\", 2], [\"deposit\\\\w*\", 2], [\"payout|instant withdrawal\", 3]]}, \"support\": {\"label\": \"Customer support & ticket resolution\", \"patterns\": [[\"customer (care|support|service)\", 2], [\"support (team|service|executive)\", 2], [\"help ?cent(er|re)\", 2], [\"\\\\btickets?\\\\b|token number\", 2], [\"unresolved|not resolved|no resolution\", 3], [\"follow[- ]?ups?\", 2], [\"no response|not responding|unresponsive\", 2], [\"calls? (are )?not (being )?answered|disconnect\\\\w*\", 2], [\"\\\\bsupport\\\\b\", 1]]}, \"reliability\": {\"label\": \"App stability, bugs & order execution\", \"patterns\": [[\"\\\\blag\\\\w*\", 3], [\"freez\\\\w*|hang\\\\w*|stuck\", 3], [\"crash\\\\w*\", 3], [\"glitch\\\\w*|bugs?\\\\b\", 3], [\"not working|doesn'?t work|stops? working\", 2], [\"\\\\bslow\\\\b|too long to load|loading\", 2], [\"\\\\bupdate[sd]?\\\\b\", 1], [\"404|error\", 2], [\"chart\\\\w*\", 1], [\"slippage|executed (at|near)\", 3], [\"stop-?loss|target\", 1], [\"refresh\\\\w*|delayed\", 1], [\"wrong information|incorrect\\\\w*\", 2], [\"server\", 2], [\"misclick|miss click\", 2]]}, \"charges\": {\"label\": \"Charges & fee transparency\", \"patterns\": [[\"\\\\bdp charges?\\\\b\", 4], [\"contract note\", 3], [\"brokerage|brockarage\", 3], [\"\\\\bcharges?\\\\b|charged\", 2], [\"\\\\bfees?\\\\b\", 2], [\"\\\\bstt\\\\b|stamp duty|duties|taxes\", 3], [\"deduct\\\\w*\", 2], [\"hidden\", 2], [\"per-order\", 2]]}, \"features\": {\"label\": \"Feature requests & UX polish\", \"patterns\": [[\"feature\", 2], [\"please (add|include|introduce|provide|consider)|kindly add\", 3], [\"would (be|like)|i request|request (for|an)\", 2], [\"suggest\\\\w*\", 2], [\"\\\\bui\\\\b|interface|user[- ]friendly|easy to (use|navigate)\", 2], [\"font\", 2], [\"option to|add an option\", 2], [\"indicator\\\\w*|fibonacci|alert\\\\w*|calend[ae]r\", 1], [\"home button|widget|paper trading\", 2]]}}, \"THEME_ORDER\": [\"charges\", \"payments\", \"reliability\", \"support\", \"features\"], \"FEE_TYPES\": {\"dp_charges\": {\"label\": \"DP charge (and other deductions) on selling shares\", \"patterns\": [\"\\\\bdp charges?\\\\b\", \"contract note\", \"depository\", \"\\\\bsell\\\\w*\\\\b[^.]{0,120}\\\\b(charges?|deduct\\\\w*|brokerage|fees?)\", \"\\\\b(charges?|deduct\\\\w*|deductions)\\\\b[^.]{0,120}\\\\bsell\\\\w*\", \"bought[^.]{0,80}sold[^.]{0,120}(received|credited)\"]}, \"statutory\": {\"label\": \"STT, stamp duty & other statutory charges\", \"patterns\": [\"\\\\bstt\\\\b\", \"stamp duty\", \"duties\", \"charges by government\", \"\\\\btaxes\\\\b\"]}, \"brokerage\": {\"label\": \"Brokerage\", \"patterns\": [\"brokerage|brockarage\"]}, \"exit_load\": {\"label\": \"Mutual fund exit load\", \"patterns\": [\"exit load\"]}, \"expense_ratio\": {\"label\": \"Mutual fund expense ratio\", \"patterns\": [\"expense ratio|\\\\bter\\\\b\"]}, \"mtf_interest\": {\"label\": \"MTF / margin interest\", \"patterns\": [\"\\\\bmtf\\\\b|margin interest|interest charges?\"]}}, \"CONFUSION_CUES\": \"not (clearly )?(shown|showing|displayed|visible|explained|clear)|neglects to show|hidden|confus\\\\w*|surpris\\\\w*|didn'?t know|don'?t know|without (any )?reason|can(not|'t) explain|small text|check contract note|deluding|not clear|lower than|less than the amount|only around|deduct\\\\w*|unexpected\\\\w*|should be able to see|before confirming|no answer\", \"ACTIONS\": {\"reliability\": \"Market-hours stability sprint on charts and F&O screens; keep saved chart indicators across app updates.\", \"payments\": \"Live tracker with an honest ETA for withdrawals and US-stock transfers; auto-escalate any missed ETA.\", \"support\": \"One owner per ticket with in-app status, so users stop re-explaining their issue.\", \"charges\": \"Show an itemised \\\"you'll receive\\\" breakdown (brokerage, DP charge, STT, GST) before a sell is confirmed.\", \"features\": \"Ship small, much-requested wins: custom-date P&L, notes on price alerts, a home button.\"}, \"FEE_ACTION\": {\"dp_charges\": \"Show an itemised \\\"you'll receive\\\" breakdown (brokerage, DP charge, STT, GST) before a sell is confirmed.\"}, \"SHORT\": {\"reliability\": \"lag and freezes in market hours; updates reset charts\", \"payments\": \"withdrawals and US-stock transfers stuck for days\", \"support\": \"scripted replies, tickets open for weeks\", \"charges\": \"deductions found only after selling\", \"features\": \"small asks from happy users\"}, \"FEE_FACTS\": {\"dp_charges\": {\"title\": \"DP charge on selling shares (Groww)\", \"bullets\": [\"A DP (depository participant) charge applies each time shares are sold from a Groww demat account; it is not charged on buy orders, and intraday trades carry ₹0 DP charge.\", \"For a sale (debit) value of ₹100 or more it is ₹20 per sell transaction: ₹3.50 to the depository + ₹16.50 to Groww (₹19.75 for women investors, whose depository part is ₹3.25).\", \"For a sale value below ₹100, Groww waives its ₹16.50 part, so only the depository charge applies.\", \"GST at 18% is added on top of the DP charge (and on brokerage, exchange and SEBI charges).\", \"It is separate from brokerage (₹20 or 0.1% per executed order, whichever is lower, minimum ₹5) and from statutory charges such as STT, stamp duty, exchange transaction and SEBI turnover charges.\", \"Exact charges for a trade appear in Stock F&O Balance → All Transactions after the bill posts at end of day, and in the contract note emailed that evening (also under Reports).\"], \"links\": [\"pricing\", \"fees_help\"], \"also_verified_on\": [\"dp_help\", \"calculator\"]}}, \"SOURCES\": {\"pricing\": [\"Groww — Brokerage Charges & Pricing\", \"https://groww.in/pricing\"], \"dp_help\": [\"Groww Help — What are DP charges (depository participant charges)?\", \"https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1\"], \"fees_help\": [\"Groww Help — Where can I see the fees I've been charged?\", \"https://groww.in/help/payments-&-withdrawals/payments-charges/where-can-i-see-the-fees-i-ve-been-charged--43\"], \"calculator\": [\"Groww — Brokerage Calculator\", \"https://groww.in/calculators/brokerage-calculator\"]}, \"LAST_CHECKED\": \"2026-11-29\"};\nconst cfg = $('Config').first().json;\nconst WEEKS = Number(cfg.weeks || 12);\n\n// ---------- CSV ----------\nfunction parseCSV(text) {\n  const rows = []; let row = []; let f = ''; let q = false;\n  text = text.replace(/^﻿/, '');\n  for (let i = 0; i < text.length; i++) {\n    const c = text[i];\n    if (q) {\n      if (c === '\"' && text[i + 1] === '\"') { f += '\"'; i++; }\n      else if (c === '\"') q = false;\n      else f += c;\n    } else if (c === '\"') q = true;\n    else if (c === ',') { row.push(f); f = ''; }\n    else if (c === '\\n' || c === '\\r') {\n      if (c === '\\r' && text[i + 1] === '\\n') i++;\n      row.push(f); rows.push(row); row = []; f = '';\n    } else f += c;\n  }\n  if (f.length || row.length) { row.push(f); rows.push(row); }\n  const head = rows.shift().map(h => h.trim());\n  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));\n}\n\nconst PII = [/[\\w.+-]+@[\\w-]+\\.[\\w.]+/g, /(?<!\\d)(?:\\+?91[\\s-]?)?[6-9]\\d{9}(?!\\d)/g,\n             /\\b[A-Z]{5}\\d{4}[A-Z]\\b/g, /\\b\\d{4}\\s?\\d{4}\\s?\\d{4}\\b/g];\nconst scrub = t => PII.reduce((s, p) => s.replace(p, '[redacted]'), t);\n\nconst raw = $input.first().json.data;\nif (typeof raw !== 'string' || !raw.includes('review_id')) {\n  throw new Error('Expected the reviews CSV text in json.data (columns: review_id, date, rating, text).');\n}\nlet reviews = parseCSV(raw)\n  .filter(r => (r.text || '').trim())\n  .map(r => ({ review_id: r.review_id.trim(), date: r.date.trim().slice(0, 10), rating: parseInt(r.rating, 10),\n               text: scrub(r.text.trim()), helpful: parseInt(r.helpful_count || '0', 10) || 0 }));\nconst end = reviews.reduce((m, r) => (r.date > m ? r.date : m), '0000');\nconst startD = new Date(end + 'T00:00:00Z'); startD.setUTCDate(startD.getUTCDate() - 7 * WEEKS);\nconst start = startD.toISOString().slice(0, 10);\nreviews = reviews.filter(r => r.date > start && r.date <= end)\n                 .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));\nconst n = reviews.length;\n\n// ---------- themes ----------\nconst RX = {};\nfor (const [k, v] of Object.entries(T.THEMES)) RX[k] = v.patterns.map(([p, w]) => [new RegExp(p, 'gi'), w]);\nconst hits = (re, s) => (s.match(re) || []).length;\nconst score = text => {\n  const out = {};\n  for (const [k, pats] of Object.entries(RX)) {\n    const s = pats.reduce((a, [re, w]) => a + w * hits(re, text), 0);\n    if (s) out[k] = s;\n  }\n  return out;\n};\nconst assign = r => {\n  const s = score(r.text);\n  if (!Object.keys(s).length) return r.rating >= 4 ? 'features' : 'reliability';\n  let best = T.THEME_ORDER[0];\n  for (const k of T.THEME_ORDER) if ((s[k] || 0) > (s[best] || 0)) best = k;\n  return best;\n};\nconst buckets = {};\nfor (const r of reviews) (buckets[assign(r)] ||= []).push(r);\nconst themes = T.THEME_ORDER.filter(k => buckets[k]).map(k => {\n  const rs = buckets[k];\n  return { key: k, label: T.THEMES[k].label, count: rs.length,\n           critical: rs.filter(r => r.rating <= 3).length,\n           avg_rating: Math.round(10 * rs.reduce((a, r) => a + r.rating, 0) / rs.length) / 10, reviews: rs };\n});\nthemes.sort((a, b) => b.critical - a.critical || b.count - a.count || a.avg_rating - b.avg_rating);\n\n// ---------- quotes: one verbatim sentence per top theme ----------\nfunction bestQuote(t, used, maxWords = 24) {\n  const pats = RX[t.key];\n  let pool = t.reviews.filter(r => r.rating <= 3 && !used.has(r.review_id));\n  if (!pool.length) pool = t.reviews.filter(r => !used.has(r.review_id));\n  pool = [...pool].sort((a, b) => b.helpful - a.helpful || a.rating - b.rating);\n  for (const r of pool) {\n    const sents = r.text.split(/(?<=[.!?])\\s+/).map(s => s.trim()).filter(Boolean);\n    const w = s => pats.reduce((a, [re, wt]) => a + wt * hits(re, s), 0);\n    const ranked = [...sents].sort((a, b) => w(b) - w(a));\n    for (const s of ranked) {\n      const words = s.split(/\\s+/).filter(Boolean).length;\n      if (words >= 6 && words <= maxWords && pats.some(([re]) => hits(re, s))) {\n        return { text: s, review_id: r.review_id, rating: r.rating, date: r.date, helpful: r.helpful, theme: t.label };\n      }\n    }\n  }\n  return null;\n}\nconst quotes = []; const used = new Set();\nfor (const t of themes.slice(0, 3)) {\n  const q = bestQuote(t, used);\n  if (q) { quotes.push(q); used.add(q.review_id); }\n}\n\n// ---------- fee confusion: names a fee AND shows a confusion cue ----------\nconst CUE = new RegExp(T.CONFUSION_CUES, 'i');\nconst FEE_RX = Object.fromEntries(Object.entries(T.FEE_TYPES).map(([k, v]) => [k, v.patterns.map(p => new RegExp(p, 'i'))]));\nconst feeSignals = Object.entries(T.FEE_TYPES).map(([k, v]) => ({ key: k, label: v.label, mentions: 0, confused: 0, review_ids: [] }));\nfor (const r of reviews) {\n  const cue = CUE.test(r.text);\n  for (const s of feeSignals) {\n    if (FEE_RX[s.key].some(re => re.test(r.text))) {\n      s.mentions++;\n      if (cue) { s.confused++; s.review_ids.push(r.review_id); }\n    }\n  }\n}\nfeeSignals.sort((a, b) => b.confused - a.confused || b.mentions - a.mentions);\nconst fee = feeSignals[0].confused > 0 ? feeSignals[0] : null;\n\nreturn [{ json: {\n  n_reviews: n, window: { start: reviews[n - 1].date, end: reviews[0].date }, weeks: WEEKS,\n  themes: themes.map(({ reviews, ...t }) => t),\n  top_themes: themes.slice(0, 3).map(({ reviews, ...t }) => t),\n  quotes, fee_signals: feeSignals, fee,\n  fee_issue: fee ? `${fee.label}: ${fee.confused} of ${n} reviews say the charge was not shown or not clear before it was deducted.`\n                 : 'No recurring fee confusion detected in this window.',\n} }];\n"
+      },
+      "id": "c95b6e73-33e0-5b80-be6a-3178adc91335",
+      "name": "Review intelligence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// STEPS 2 & 3 — Weekly pulse (<=250 words) + fee explainer (n8n Code node).\n// Input: the Step 1 item. Output: the same item plus pulse_draft, explainer, word counts and an\n// LLM prompt. Fee facts are fixed, checked text (from Groww's official pages) — never generated.\nconst T = {\"THEMES\": {\"payments\": {\"label\": \"Payments, withdrawals & fund transfers\", \"patterns\": [[\"withdr[ae]w\\\\w*\", 3], [\"redeem\\\\w*|redemption\", 3], [\"refund\\\\w*\", 3], [\"\\\\bcredited\\\\b\", 2], [\"add(ed)? money|adding money|add funds\", 3], [\"transfer\\\\w*\", 2], [\"autopay|mandate|\\\\bsips?\\\\b (gets )?cancel\\\\w*\", 3], [\"\\\\bupi\\\\b\", 2], [\"us stocks?|usd|dollars?|conversion\", 2], [\"blocked (amount|funds)\", 3], [\"bank account|bank statement|partner bank\", 1], [\"wallet\", 1], [\"payment method\", 2], [\"deposit\\\\w*\", 2], [\"payout|instant withdrawal\", 3]]}, \"support\": {\"label\": \"Customer support & ticket resolution\", \"patterns\": [[\"customer (care|support|service)\", 2], [\"support (team|service|executive)\", 2], [\"help ?cent(er|re)\", 2], [\"\\\\btickets?\\\\b|token number\", 2], [\"unresolved|not resolved|no resolution\", 3], [\"follow[- ]?ups?\", 2], [\"no response|not responding|unresponsive\", 2], [\"calls? (are )?not (being )?answered|disconnect\\\\w*\", 2], [\"\\\\bsupport\\\\b\", 1]]}, \"reliability\": {\"label\": \"App stability, bugs & order execution\", \"patterns\": [[\"\\\\blag\\\\w*\", 3], [\"freez\\\\w*|hang\\\\w*|stuck\", 3], [\"crash\\\\w*\", 3], [\"glitch\\\\w*|bugs?\\\\b\", 3], [\"not working|doesn'?t work|stops? working\", 2], [\"\\\\bslow\\\\b|too long to load|loading\", 2], [\"\\\\bupdate[sd]?\\\\b\", 1], [\"404|error\", 2], [\"chart\\\\w*\", 1], [\"slippage|executed (at|near)\", 3], [\"stop-?loss|target\", 1], [\"refresh\\\\w*|delayed\", 1], [\"wrong information|incorrect\\\\w*\", 2], [\"server\", 2], [\"misclick|miss click\", 2]]}, \"charges\": {\"label\": \"Charges & fee transparency\", \"patterns\": [[\"\\\\bdp charges?\\\\b\", 4], [\"contract note\", 3], [\"brokerage|brockarage\", 3], [\"\\\\bcharges?\\\\b|charged\", 2], [\"\\\\bfees?\\\\b\", 2], [\"\\\\bstt\\\\b|stamp duty|duties|taxes\", 3], [\"deduct\\\\w*\", 2], [\"hidden\", 2], [\"per-order\", 2]]}, \"features\": {\"label\": \"Feature requests & UX polish\", \"patterns\": [[\"feature\", 2], [\"please (add|include|introduce|provide|consider)|kindly add\", 3], [\"would (be|like)|i request|request (for|an)\", 2], [\"suggest\\\\w*\", 2], [\"\\\\bui\\\\b|interface|user[- ]friendly|easy to (use|navigate)\", 2], [\"font\", 2], [\"option to|add an option\", 2], [\"indicator\\\\w*|fibonacci|alert\\\\w*|calend[ae]r\", 1], [\"home button|widget|paper trading\", 2]]}}, \"THEME_ORDER\": [\"charges\", \"payments\", \"reliability\", \"support\", \"features\"], \"FEE_TYPES\": {\"dp_charges\": {\"label\": \"DP charge (and other deductions) on selling shares\", \"patterns\": [\"\\\\bdp charges?\\\\b\", \"contract note\", \"depository\", \"\\\\bsell\\\\w*\\\\b[^.]{0,120}\\\\b(charges?|deduct\\\\w*|brokerage|fees?)\", \"\\\\b(charges?|deduct\\\\w*|deductions)\\\\b[^.]{0,120}\\\\bsell\\\\w*\", \"bought[^.]{0,80}sold[^.]{0,120}(received|credited)\"]}, \"statutory\": {\"label\": \"STT, stamp duty & other statutory charges\", \"patterns\": [\"\\\\bstt\\\\b\", \"stamp duty\", \"duties\", \"charges by government\", \"\\\\btaxes\\\\b\"]}, \"brokerage\": {\"label\": \"Brokerage\", \"patterns\": [\"brokerage|brockarage\"]}, \"exit_load\": {\"label\": \"Mutual fund exit load\", \"patterns\": [\"exit load\"]}, \"expense_ratio\": {\"label\": \"Mutual fund expense ratio\", \"patterns\": [\"expense ratio|\\\\bter\\\\b\"]}, \"mtf_interest\": {\"label\": \"MTF / margin interest\", \"patterns\": [\"\\\\bmtf\\\\b|margin interest|interest charges?\"]}}, \"CONFUSION_CUES\": \"not (clearly )?(shown|showing|displayed|visible|explained|clear)|neglects to show|hidden|confus\\\\w*|surpris\\\\w*|didn'?t know|don'?t know|without (any )?reason|can(not|'t) explain|small text|check contract note|deluding|not clear|lower than|less than the amount|only around|deduct\\\\w*|unexpected\\\\w*|should be able to see|before confirming|no answer\", \"ACTIONS\": {\"reliability\": \"Market-hours stability sprint on charts and F&O screens; keep saved chart indicators across app updates.\", \"payments\": \"Live tracker with an honest ETA for withdrawals and US-stock transfers; auto-escalate any missed ETA.\", \"support\": \"One owner per ticket with in-app status, so users stop re-explaining their issue.\", \"charges\": \"Show an itemised \\\"you'll receive\\\" breakdown (brokerage, DP charge, STT, GST) before a sell is confirmed.\", \"features\": \"Ship small, much-requested wins: custom-date P&L, notes on price alerts, a home button.\"}, \"FEE_ACTION\": {\"dp_charges\": \"Show an itemised \\\"you'll receive\\\" breakdown (brokerage, DP charge, STT, GST) before a sell is confirmed.\"}, \"SHORT\": {\"reliability\": \"lag and freezes in market hours; updates reset charts\", \"payments\": \"withdrawals and US-stock transfers stuck for days\", \"support\": \"scripted replies, tickets open for weeks\", \"charges\": \"deductions found only after selling\", \"features\": \"small asks from happy users\"}, \"FEE_FACTS\": {\"dp_charges\": {\"title\": \"DP charge on selling shares (Groww)\", \"bullets\": [\"A DP (depository participant) charge applies each time shares are sold from a Groww demat account; it is not charged on buy orders, and intraday trades carry ₹0 DP charge.\", \"For a sale (debit) value of ₹100 or more it is ₹20 per sell transaction: ₹3.50 to the depository + ₹16.50 to Groww (₹19.75 for women investors, whose depository part is ₹3.25).\", \"For a sale value below ₹100, Groww waives its ₹16.50 part, so only the depository charge applies.\", \"GST at 18% is added on top of the DP charge (and on brokerage, exchange and SEBI charges).\", \"It is separate from brokerage (₹20 or 0.1% per executed order, whichever is lower, minimum ₹5) and from statutory charges such as STT, stamp duty, exchange transaction and SEBI turnover charges.\", \"Exact charges for a trade appear in Stock F&O Balance → All Transactions after the bill posts at end of day, and in the contract note emailed that evening (also under Reports).\"], \"links\": [\"pricing\", \"fees_help\"], \"also_verified_on\": [\"dp_help\", \"calculator\"]}}, \"SOURCES\": {\"pricing\": [\"Groww — Brokerage Charges & Pricing\", \"https://groww.in/pricing\"], \"dp_help\": [\"Groww Help — What are DP charges (depository participant charges)?\", \"https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1\"], \"fees_help\": [\"Groww Help — Where can I see the fees I've been charged?\", \"https://groww.in/help/payments-&-withdrawals/payments-charges/where-can-i-see-the-fees-i-ve-been-charged--43\"], \"calculator\": [\"Groww — Brokerage Calculator\", \"https://groww.in/calculators/brokerage-calculator\"]}, \"LAST_CHECKED\": \"2026-11-29\"};\nconst s1 = $input.first().json;\nconst cfg = $('Config').first().json;\nconst MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst fmt = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MON[m - 1]} ${y}`; };\nconst monYr = iso => { const [y, m] = iso.split('-').map(Number); return `${MON[m - 1]} ${y}`; };\nconst runDate = (cfg.runDate || $now.toISODate());\n\nconst wordCount = md => (md.replace(/[#>*_`|-]/g, ' ').match(/[\\w₹%★'’.,/&+-]+/g) || []).length;\n\nconst top = s1.top_themes, fee = s1.fee, n = s1.n_reviews;\nconst L = [`# Groww Weekly Product Pulse — week ending ${fmt(runDate)}`,\n           `*${n} Play Store reviews, ${fmt(s1.window.start)} – ${fmt(s1.window.end)}*`, '', '**Top themes**'];\ntop.forEach((t, i) => L.push(`${i + 1}. **${t.label}** — ${t.count} reviews, avg ${t.avg_rating.toFixed(1)}★: ${T.SHORT[t.key]}.`));\nL.push('', '**In their words**');\nfor (const q of s1.quotes) L.push(`> \"${q.text}\" — ${q.rating}★, ${monYr(q.date)}`);\nL.push('', '**Key observation**');\nconst crit = top.reduce((a, t) => a + t.critical, 0);\nlet obs = `${crit} of ${n} reviews are 1–3★ complaints in these three themes. `;\nif (fee) obs += `Fee signal: ${fee.confused} reviews hit the same surprise. The DP charge and other sell deductions appear only in the contract note, so a profitable sell can look like a loss. No review mentions mutual fund exit load.`;\nL.push(obs, '', '**Action ideas**');\nconst acts = top.slice(0, 2).map(t => T.ACTIONS[t.key]);\nacts.push(fee && T.FEE_ACTION[fee.key] ? T.FEE_ACTION[fee.key] : T.ACTIONS[top[2].key]);\nacts.forEach((a, i) => L.push(`${i + 1}. ${a}`));\nconst pulse = L.join('\\n');\nif (wordCount(pulse) > 250) throw new Error(`Pulse draft is ${wordCount(pulse)} words (limit 250).`);\n\nlet explainer = '', bullets = [], links = [];\nif (fee && T.FEE_FACTS[fee.key]) {\n  const f = T.FEE_FACTS[fee.key];\n  const src = f.links.map(k => T.SOURCES[k]);\n  bullets = f.bullets; links = src.map(([, u]) => u);\n  explainer = [`### ${f.title}`, '', ...bullets.map(b => `- ${b}`), '',\n               '**Sources:** ' + src.map(([t, u]) => `[${t}](${u})`).join(' · '), '',\n               `*Last checked: ${fmt(T.LAST_CHECKED)} · Facts only — not investment advice.*`].join('\\n');\n}\n\nconst llm_prompt = `You edit an internal weekly product note for a product team.\nRewrite the NOTE to be sharper and easier to scan. Rules:\n- Keep the exact markdown headings and section order.\n- Keep every line that starts with '>' EXACTLY as it is (these are real user quotes).\n- Do not add, change or compute any number, date or rating. Reuse only numbers already in the note.\n- No links. No investment advice. Maximum 230 words.\nReturn only the rewritten note.\n\nNOTE:\n${pulse}`;\n\nreturn [{ json: { ...s1, run_date: runDate, pulse_draft: pulse, pulse_draft_words: wordCount(pulse),\n                  explainer, explanation_bullets: bullets, source_links: links, llm_prompt } }];\n"
+      },
+      "id": "a9aef5ed-353c-59ce-88c6-c54a0786e2dc",
+      "name": "Pulse + fee explainer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.llm_prompt }}"
+      },
+      "id": "d89128cf-fe35-5bee-8098-831f2168761f",
+      "name": "Polish pulse (LLM)",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        780,
+        320
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "e3847cb2-2966-57b0-9f1b-2f78a7a9062c",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        800,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Guardrail + packaging (n8n Code node).\n// Accepts the LLM rewrite only if it keeps all headings and quotes verbatim, adds no number or\n// link, and stays <=250 words; otherwise ships the rules draft. Then builds the Notes/Doc entry,\n// the email draft and the approval message.\nconst d = $('Pulse + fee explainer').first().json;\nconst cfg = $('Config').first().json;\nconst llmOut = $input.first().json;\nlet candidate = String(llmOut.text ?? llmOut.response ?? llmOut.output ?? '').trim()\n  .replace(/^```\\w*\\n|\\n```$/g, '').trim();\n\nconst wordCount = md => (md.replace(/[#>*_`|-]/g, ' ').match(/[\\w₹%★'’.,/&+-]+/g) || []).length;\nconst nums = t => new Set((t.match(/\\d[\\d,]*(?:\\.\\d+)?/g) || []).map(x => x.replace(/,/g, '')));\nconst HEAD = ['**Top themes**', '**In their words**', '**Key observation**', '**Action ideas**'];\n\nconst reasons = [];\nif (!candidate) reasons.push(llmOut.error ? `LLM error: ${String(llmOut.error).slice(0, 120)}` : 'no LLM output');\nelse {\n  if (wordCount(candidate) > 250) reasons.push(`over 250 words (${wordCount(candidate)})`);\n  if (/https?:/i.test(candidate)) reasons.push('added a link');\n  if (!HEAD.every(h => candidate.includes(h))) reasons.push('dropped a section heading');\n  if (!d.quotes.every(q => candidate.includes(q.text))) reasons.push('changed a user quote');\n  const draftNums = nums(d.pulse_draft);\n  const extra = [...nums(candidate)].filter(x => !draftNums.has(x));\n  if (extra.length) reasons.push(`new numbers: ${extra.join(', ')}`);\n}\nconst useLLM = reasons.length === 0;\nconst pulse = useLLM ? candidate : d.pulse_draft;\n\nconst MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst [y, m, dd] = d.run_date.split('-').map(Number);\nconst subject = `Weekly Product Pulse + Customer Clarification — Groww — ${dd} ${MON[m - 1]} ${y}`;\n\nconst notes_entry = {\n  date: d.run_date,\n  top_themes: d.top_themes.map(t => `${t.label} (${t.count} reviews, avg ${t.avg_rating.toFixed(1)}★)`),\n  weekly_pulse: pulse,\n  identified_fee_issue: d.fee_issue,\n  explanation_bullets: d.explanation_bullets,\n  source_links: d.source_links,\n};\n\nconst plain = md => md.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '$1: $2').replace(/^#+\\s*/gm, '')\n  .replace(/\\*\\*/g, '').replace(/^> /gm, '  ').replace(/^\\*(.+)\\*$/gm, '$1');\n\nconst email_body = `Hi team,\n\nThis week's product pulse is below, followed by a support snippet for the fee users keep getting confused about. Draft only — review before sending.\n\n──────── WEEKLY PRODUCT PULSE ────────\n\n${plain(pulse)}\n\n──────── SUPPORT SNIPPET (reusable) ────────\n\n${plain(d.explainer)}\n\n— Generated by the Groww review-pulse workflow (facts-only; no investment advice).`;\n\nconst doc_text = [\n  '', '────────────────────────────────────────',\n  `ENTRY — ${notes_entry.date}   (appended by n8n after approval)`, '',\n  'TOP THEMES', ...notes_entry.top_themes.map(t => `• ${t}`), '',\n  'WEEKLY PULSE', plain(pulse), '',\n  `IDENTIFIED FEE ISSUE: ${notes_entry.identified_fee_issue}`, '',\n  'FEE EXPLANATION', ...notes_entry.explanation_bullets.map(b => `• ${b}`), '',\n  'SOURCE LINKS', ...notes_entry.source_links.map(u => `• ${u}`), '',\n  'JSON', JSON.stringify(notes_entry), ''].join('\\n');\n\nconst approval_message = `Two actions are waiting for your approval. Nothing has been written yet.\n\n1) APPEND TO NOTES DOC → ${cfg.notesDocUrl}\n   Entry dated ${notes_entry.date}: top themes, weekly pulse, fee issue, ${notes_entry.explanation_bullets.length} explanation bullets, ${notes_entry.source_links.length} source links.\n\n2) CREATE GMAIL DRAFT (not sent) → to ${cfg.emailTo}\n   Subject: ${subject}\n\nPulse written by: ${useLLM ? 'LLM (passed all checks)' : 'rules draft' + (reasons.length ? ' — LLM rejected: ' + reasons.join('; ') : '')}\nFee issue found in reviews: ${d.fee_issue}\n\n════ PREVIEW: WEEKLY PULSE ════\n${plain(pulse)}\n\n════ PREVIEW: FEE EXPLAINER ════\n${plain(d.explainer)}`;\n\nreturn [{ json: { ...d, weekly_pulse: pulse, pulse_words: wordCount(pulse),\n                  pulse_mode: useLLM ? 'llm' : 'rules', llm_rejected_because: reasons,\n                  notes_entry, email_subject: subject, email_body, doc_text, approval_message } }];\n"
+      },
+      "id": "6c0f9785-0d82-5d94-b4b1-0318b4f3fcf8",
+      "name": "Guardrail + package",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "={{ $('Config').first().json.approverEmail }}",
+        "subject": "=Approve: Groww weekly pulse + DP-charge explainer ({{ $json.run_date }})",
+        "message": "={{ $json.approval_message }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve & run",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 3,
+              "resumeUnit": "days"
+            }
+          }
+        }
+      },
+      "id": "0621fbc5-2c87-5d46-99e2-bf72cb84b74d",
+      "name": "Ask for approval",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        320
+      ],
+      "webhookId": "961969a8-8251-5c42-9e30-f254208b0145"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a544d3f7-c170-5e39-9213-e6f2fe67393e",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "24e37652-58aa-54cd-a4b9-a472fa4cc7c3",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $('Config').first().json.notesDocUrl }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $('Guardrail + package').first().json.doc_text }}"
+            }
+          ]
+        }
+      },
+      "id": "ec81668a-e686-5f8b-a57b-d9f79c0cd148",
+      "name": "Append to notes doc",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1940,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $('Guardrail + package').first().json.email_subject }}",
+        "emailType": "text",
+        "message": "={{ $('Guardrail + package').first().json.email_body }}",
+        "options": {
+          "sendTo": "={{ $('Config').first().json.emailTo }}"
+        }
+      },
+      "id": "f5b86632-c74e-54d6-b5f8-bc25f8cc8a5b",
+      "name": "Create Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2180,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a2792526-815a-5c06-a887-3bb90c15568f",
+              "name": "status",
+              "value": "approved: doc entry appended, Gmail draft created (not sent)",
+              "type": "string"
+            },
+            {
+              "id": "820d01f9-c960-526c-971c-a8ffae7164a7",
+              "name": "draft_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "af86aa19-31f7-5544-8672-b9e13c4714f4",
+              "name": "pulse_written_by",
+              "value": "={{ $('Guardrail + package').first().json.pulse_mode }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "05415878-970a-56d3-ae23-1fb5e7ac29b4",
+      "name": "Done",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b85acd0c-6e00-554e-9bd6-42b6043ecdb2",
+      "name": "Rejected: nothing written",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1940,
+        440
+      ]
+    }
+  ],
+  "connections": {
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch reviews CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch reviews CSV": {
+      "main": [
+        [
+          {
+            "node": "Review intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review intelligence": {
+      "main": [
+        [
+          {
+            "node": "Pulse + fee explainer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pulse + fee explainer": {
+      "main": [
+        [
+          {
+            "node": "Polish pulse (LLM)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Polish pulse (LLM)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Polish pulse (LLM)": {
+      "main": [
+        [
+          {
+            "node": "Guardrail + package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardrail + package": {
+      "main": [
+        [
+          {
+            "node": "Ask for approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask for approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Append to notes doc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected: nothing written",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to notes doc": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Gmail draft": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

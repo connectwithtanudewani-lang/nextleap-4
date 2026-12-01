@@ -1,0 +1,369 @@
+{
+ "THEMES": {
+  "payments": {
+   "label": "Payments, withdrawals & fund transfers",
+   "patterns": [
+    [
+     "withdr[ae]w\\w*",
+     3
+    ],
+    [
+     "redeem\\w*|redemption",
+     3
+    ],
+    [
+     "refund\\w*",
+     3
+    ],
+    [
+     "\\bcredited\\b",
+     2
+    ],
+    [
+     "add(ed)? money|adding money|add funds",
+     3
+    ],
+    [
+     "transfer\\w*",
+     2
+    ],
+    [
+     "autopay|mandate|\\bsips?\\b (gets )?cancel\\w*",
+     3
+    ],
+    [
+     "\\bupi\\b",
+     2
+    ],
+    [
+     "us stocks?|usd|dollars?|conversion",
+     2
+    ],
+    [
+     "blocked (amount|funds)",
+     3
+    ],
+    [
+     "bank account|bank statement|partner bank",
+     1
+    ],
+    [
+     "wallet",
+     1
+    ],
+    [
+     "payment method",
+     2
+    ],
+    [
+     "deposit\\w*",
+     2
+    ],
+    [
+     "payout|instant withdrawal",
+     3
+    ]
+   ]
+  },
+  "support": {
+   "label": "Customer support & ticket resolution",
+   "patterns": [
+    [
+     "customer (care|support|service)",
+     2
+    ],
+    [
+     "support (team|service|executive)",
+     2
+    ],
+    [
+     "help ?cent(er|re)",
+     2
+    ],
+    [
+     "\\btickets?\\b|token number",
+     2
+    ],
+    [
+     "unresolved|not resolved|no resolution",
+     3
+    ],
+    [
+     "follow[- ]?ups?",
+     2
+    ],
+    [
+     "no response|not responding|unresponsive",
+     2
+    ],
+    [
+     "calls? (are )?not (being )?answered|disconnect\\w*",
+     2
+    ],
+    [
+     "\\bsupport\\b",
+     1
+    ]
+   ]
+  },
+  "reliability": {
+   "label": "App stability, bugs & order execution",
+   "patterns": [
+    [
+     "\\blag\\w*",
+     3
+    ],
+    [
+     "freez\\w*|hang\\w*|stuck",
+     3
+    ],
+    [
+     "crash\\w*",
+     3
+    ],
+    [
+     "glitch\\w*|bugs?\\b",
+     3
+    ],
+    [
+     "not working|doesn'?t work|stops? working",
+     2
+    ],
+    [
+     "\\bslow\\b|too long to load|loading",
+     2
+    ],
+    [
+     "\\bupdate[sd]?\\b",
+     1
+    ],
+    [
+     "404|error",
+     2
+    ],
+    [
+     "chart\\w*",
+     1
+    ],
+    [
+     "slippage|executed (at|near)",
+     3
+    ],
+    [
+     "stop-?loss|target",
+     1
+    ],
+    [
+     "refresh\\w*|delayed",
+     1
+    ],
+    [
+     "wrong information|incorrect\\w*",
+     2
+    ],
+    [
+     "server",
+     2
+    ],
+    [
+     "misclick|miss click",
+     2
+    ]
+   ]
+  },
+  "charges": {
+   "label": "Charges & fee transparency",
+   "patterns": [
+    [
+     "\\bdp charges?\\b",
+     4
+    ],
+    [
+     "contract note",
+     3
+    ],
+    [
+     "brokerage|brockarage",
+     3
+    ],
+    [
+     "\\bcharges?\\b|charged",
+     2
+    ],
+    [
+     "\\bfees?\\b",
+     2
+    ],
+    [
+     "\\bstt\\b|stamp duty|duties|taxes",
+     3
+    ],
+    [
+     "deduct\\w*",
+     2
+    ],
+    [
+     "hidden",
+     2
+    ],
+    [
+     "per-order",
+     2
+    ]
+   ]
+  },
+  "features": {
+   "label": "Feature requests & UX polish",
+   "patterns": [
+    [
+     "feature",
+     2
+    ],
+    [
+     "please (add|include|introduce|provide|consider)|kindly add",
+     3
+    ],
+    [
+     "would (be|like)|i request|request (for|an)",
+     2
+    ],
+    [
+     "suggest\\w*",
+     2
+    ],
+    [
+     "\\bui\\b|interface|user[- ]friendly|easy to (use|navigate)",
+     2
+    ],
+    [
+     "font",
+     2
+    ],
+    [
+     "option to|add an option",
+     2
+    ],
+    [
+     "indicator\\w*|fibonacci|alert\\w*|calend[ae]r",
+     1
+    ],
+    [
+     "home button|widget|paper trading",
+     2
+    ]
+   ]
+  }
+ },
+ "THEME_ORDER": [
+  "charges",
+  "payments",
+  "reliability",
+  "support",
+  "features"
+ ],
+ "FEE_TYPES": {
+  "dp_charges": {
+   "label": "DP charge (and other deductions) on selling shares",
+   "patterns": [
+    "\\bdp charges?\\b",
+    "contract note",
+    "depository",
+    "\\bsell\\w*\\b[^.]{0,120}\\b(charges?|deduct\\w*|brokerage|fees?)",
+    "\\b(charges?|deduct\\w*|deductions)\\b[^.]{0,120}\\bsell\\w*",
+    "bought[^.]{0,80}sold[^.]{0,120}(received|credited)"
+   ]
+  },
+  "statutory": {
+   "label": "STT, stamp duty & other statutory charges",
+   "patterns": [
+    "\\bstt\\b",
+    "stamp duty",
+    "duties",
+    "charges by government",
+    "\\btaxes\\b"
+   ]
+  },
+  "brokerage": {
+   "label": "Brokerage",
+   "patterns": [
+    "brokerage|brockarage"
+   ]
+  },
+  "exit_load": {
+   "label": "Mutual fund exit load",
+   "patterns": [
+    "exit load"
+   ]
+  },
+  "expense_ratio": {
+   "label": "Mutual fund expense ratio",
+   "patterns": [
+    "expense ratio|\\bter\\b"
+   ]
+  },
+  "mtf_interest": {
+   "label": "MTF / margin interest",
+   "patterns": [
+    "\\bmtf\\b|margin interest|interest charges?"
+   ]
+  }
+ },
+ "CONFUSION_CUES": "not (clearly )?(shown|showing|displayed|visible|explained|clear)|neglects to show|hidden|confus\\w*|surpris\\w*|didn'?t know|don'?t know|without (any )?reason|can(not|'t) explain|small text|check contract note|deluding|not clear|lower than|less than the amount|only around|deduct\\w*|unexpected\\w*|should be able to see|before confirming|no answer",
+ "ACTIONS": {
+  "reliability": "Market-hours stability sprint on charts and F&O screens; keep saved chart indicators across app updates.",
+  "payments": "Live tracker with an honest ETA for withdrawals and US-stock transfers; auto-escalate any missed ETA.",
+  "support": "One owner per ticket with in-app status, so users stop re-explaining their issue.",
+  "charges": "Show an itemised \"you'll receive\" breakdown (brokerage, DP charge, STT, GST) before a sell is confirmed.",
+  "features": "Ship small, much-requested wins: custom-date P&L, notes on price alerts, a home button."
+ },
+ "FEE_ACTION": {
+  "dp_charges": "Show an itemised \"you'll receive\" breakdown (brokerage, DP charge, STT, GST) before a sell is confirmed."
+ },
+ "SHORT": {
+  "reliability": "lag and freezes in market hours; updates reset charts",
+  "payments": "withdrawals and US-stock transfers stuck for days",
+  "support": "scripted replies, tickets open for weeks",
+  "charges": "deductions found only after selling",
+  "features": "small asks from happy users"
+ },
+ "FEE_FACTS": {
+  "dp_charges": {
+   "title": "DP charge on selling shares (Groww)",
+   "bullets": [
+    "A DP (depository participant) charge applies each time shares are sold from a Groww demat account; it is not charged on buy orders, and intraday trades carry ₹0 DP charge.",
+    "For a sale (debit) value of ₹100 or more it is ₹20 per sell transaction: ₹3.50 to the depository + ₹16.50 to Groww (₹19.75 for women investors, whose depository part is ₹3.25).",
+    "For a sale value below ₹100, Groww waives its ₹16.50 part, so only the depository charge applies.",
+    "GST at 18% is added on top of the DP charge (and on brokerage, exchange and SEBI charges).",
+    "It is separate from brokerage (₹20 or 0.1% per executed order, whichever is lower, minimum ₹5) and from statutory charges such as STT, stamp duty, exchange transaction and SEBI turnover charges.",
+    "Exact charges for a trade appear in Stock F&O Balance → All Transactions after the bill posts at end of day, and in the contract note emailed that evening (also under Reports)."
+   ],
+   "links": [
+    "pricing",
+    "fees_help"
+   ],
+   "also_verified_on": [
+    "dp_help",
+    "calculator"
+   ]
+  }
+ },
+ "SOURCES": {
+  "pricing": [
+   "Groww — Brokerage Charges & Pricing",
+   "https://groww.in/pricing"
+  ],
+  "dp_help": [
+   "Groww Help — What are DP charges (depository participant charges)?",
+   "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-margin/what-are-dp-charges-depository-participant-charges-1"
+  ],
+  "fees_help": [
+   "Groww Help — Where can I see the fees I've been charged?",
+   "https://groww.in/help/payments-&-withdrawals/payments-charges/where-can-i-see-the-fees-i-ve-been-charged--43"
+  ],
+  "calculator": [
+   "Groww — Brokerage Calculator",
+   "https://groww.in/calculators/brokerage-calculator"
+  ]
+ },
+ "LAST_CHECKED": "2026-11-29"
+}

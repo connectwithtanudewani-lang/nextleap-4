@@ -20,6 +20,8 @@ Public Play Store reviews go in. Out come a ≤250-word weekly product pulse for
 
 Outputs from this run: [`outputs/weekly_pulse.md`](outputs/weekly_pulse.md) · [`outputs/fee_explainer.md`](outputs/fee_explainer.md) · [`outputs/notes/product_pulse_notes.md`](outputs/notes/product_pulse_notes.md) · [`outputs/drafts/2026-11-29-weekly-pulse.eml`](outputs/drafts/2026-11-29-weekly-pulse.eml) · [`outputs/email_draft.txt`](outputs/email_draft.txt)
 
+**Also available as an n8n workflow:** [`n8n/`](n8n/README.md). Import one JSON and approve from your inbox; it writes to a real Google Doc and creates a real Gmail draft.
+
 ## How it works
 
 ```
